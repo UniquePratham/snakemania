@@ -28,6 +28,15 @@
             <div class="gamestartshowingTime"></div>
         </div>
         <div id="gameBoard"></div>
+        <!-- Touch controls. Hidden on pointer devices that have a keyboard. -->
+        <div id="touchPad" aria-label="Touch controls">
+            <button class="touchBtn" data-dir="up" aria-label="Move up">&#9650;</button>
+            <div class="touchRow">
+                <button class="touchBtn" data-dir="left" aria-label="Move left">&#9664;</button>
+                <button class="touchBtn" data-dir="down" aria-label="Move down">&#9660;</button>
+                <button class="touchBtn" data-dir="right" aria-label="Move right">&#9654;</button>
+            </div>
+        </div>
         <div id="scoreBoard">Score - 0</div>
         <div id="highscoreBoard">High Score - 0</div>
     </div>

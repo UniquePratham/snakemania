@@ -199,8 +199,9 @@ startGame.addEventListener('click', () => {
                         gameBoard.style.display = 'grid';
                         scoreBoard.style.display = 'block';
                         highscoreBoard.style.display = 'block';
-                        alert('Use Arrow Keys to Start Playing !!!');
+                        alert('Use the arrow keys, or the on-screen pad, to start playing !!!');
                         window.requestAnimationFrame(main);
+                        bindTouchControls();
                         window.addEventListener('keydown', e => {
                             // Start the Game
                             inputDir = { x: 0, y: 1 }
@@ -262,3 +263,75 @@ musicOff.addEventListener('click', () => {
         musicSound.play();
     }
 });
+
+// ---------------------------------------------------------------------------
+// Touch controls
+// The game only ever listened for arrow keys, so it was unplayable on a phone.
+// The on-screen pad sets the same inputDir/direction state the keys do.
+// ---------------------------------------------------------------------------
+function bindTouchControls() {
+    const pad = document.getElementById('touchPad');
+    if (!pad || pad.dataset.bound === 'true') return;
+    pad.dataset.bound = 'true';
+
+    const setDirection = (dir) => {
+        inputDir = { x: 0, y: 1 };
+        switch (dir) {
+            case 'up':
+                inputDir.x = 0; inputDir.y = -1; direction = 'up';
+                break;
+            case 'down':
+                inputDir.x = 0; inputDir.y = 1; direction = 'down';
+                break;
+            case 'left':
+                inputDir.x = -1; inputDir.y = 0; direction = 'left';
+                break;
+            case 'right':
+                inputDir.x = 1; inputDir.y = 0; direction = 'right';
+                break;
+        }
+        if (typeof moveSound !== 'undefined' && moveSound) {
+            moveSound.play().catch(() => {});
+        }
+    };
+
+    pad.querySelectorAll('.touchBtn').forEach((btn) => {
+        const dir = btn.dataset.dir;
+        // pointerdown fires immediately on touch, unlike click which waits.
+        btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            btn.classList.add('is-pressed');
+            setDirection(dir);
+        });
+        btn.addEventListener('pointerup', () => btn.classList.remove('is-pressed'));
+        btn.addEventListener('pointercancel', () => btn.classList.remove('is-pressed'));
+        btn.addEventListener('pointerleave', () => btn.classList.remove('is-pressed'));
+        // Keyboard users can still tab to the pad.
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            setDirection(dir);
+        });
+    });
+
+    // Swiping anywhere on the board works too.
+    const board = document.getElementById('gameBoard');
+    if (board && !board.dataset.swipeBound) {
+        board.dataset.swipeBound = 'true';
+        let sx = 0, sy = 0;
+        board.addEventListener('touchstart', (e) => {
+            const t = e.changedTouches[0];
+            sx = t.clientX; sy = t.clientY;
+        }, { passive: true });
+        board.addEventListener('touchend', (e) => {
+            const t = e.changedTouches[0];
+            const dx = t.clientX - sx;
+            const dy = t.clientY - sy;
+            if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+            if (Math.abs(dx) > Math.abs(dy)) {
+                setDirection(dx > 0 ? 'right' : 'left');
+            } else {
+                setDirection(dy > 0 ? 'down' : 'up');
+            }
+        }, { passive: true });
+    }
+}

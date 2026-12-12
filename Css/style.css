@@ -208,3 +208,64 @@ body {
 .pink {
   background-color: hotpink;
 }
+
+/* ---------------------------------------------------------------------------
+   Touch controls
+   The game was keyboard-only: it listened for ArrowUp/Down/Left/Right and
+   nothing else, so on a phone it could not be played at all. The pad below is
+   shown only on coarse pointers (touch screens) and drives the same direction
+   state the arrow keys do.
+   --------------------------------------------------------------------------- */
+#touchPad {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.75rem auto 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.touchRow {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.touchBtn {
+    width: 4.5rem;
+    height: 3.25rem;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #e8f5e9;
+    background: #1b3b1f;
+    border: 2px solid #4caf50;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.touchBtn:active,
+.touchBtn.is-pressed {
+    background: #4caf50;
+    color: #0b1a0d;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #touchPad {
+        display: flex;
+    }
+}
+
+/* Also show it on narrow screens, where a keyboard is unlikely. */
+@media (max-width: 768px) {
+    #touchPad {
+        display: flex;
+    }
+
+    .touchBtn {
+        width: 4rem;
+        height: 3rem;
+    }
+}
