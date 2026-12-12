@@ -353,3 +353,46 @@ body {
         margin-right: 0.25rem;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Stack the game vertically on a phone
+   .gameContainer is a flex row 90vw wide, so the board, the two score boards
+   and the touch pad were laid out side by side and each got a sliver of the
+   width. Below 768px it becomes a column: scores on top, board, then the pad.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .gameContainer {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        padding: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    #gameBoard {
+        width: min(92vw, 92vmin);
+        height: min(92vw, 92vmin);
+        top: 0;
+        margin: 0.5rem auto;
+        flex: 0 0 auto;
+    }
+
+    #scoreBoard,
+    #highscoreBoard {
+        position: static;
+        display: block;
+        width: auto;
+        font-size: 1.4rem;
+        padding: 0.2rem 0.7rem;
+        margin: 0.2rem;
+        box-shadow: 0 0 0.4rem 0.2rem rgba(0, 0, 0, 0.25);
+        border-radius: 0.4rem;
+        flex: 0 0 auto;
+    }
+
+    #touchPad {
+        flex: 0 0 auto;
+    }
+}
