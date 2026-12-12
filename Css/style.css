@@ -322,3 +322,34 @@ body {
         font-size: 1rem;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Score boards on a phone
+   #scoreBoard and #highscoreBoard are absolutely positioned at 6rem with
+   right:2rem / top:1rem, so on a phone they sat on top of the game board and
+   the touch pad. Below 768px they become a compact row above the board.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    #gameBoard {
+        width: 92vmin;
+        height: 92vmin;
+        top: 0;
+        margin: 0 auto;
+    }
+
+    #scoreBoard,
+    #highscoreBoard {
+        position: static;
+        display: inline-block;
+        font-size: 1.5rem;
+        padding: 0.25rem 0.6rem;
+        margin: 0.25rem;
+        box-shadow: 0 0 0.4rem 0.2rem rgba(0, 0, 0, 0.25);
+        border-radius: 0.4rem;
+    }
+
+    /* Keep the two boards side by side above the grid. */
+    #scoreBoard {
+        margin-right: 0.25rem;
+    }
+}
