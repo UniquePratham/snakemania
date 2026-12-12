@@ -269,3 +269,56 @@ body {
         height: 3rem;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Welcome board on small screens
+   #welcomeBoard is offset top:3rem / left:5rem and its heading is 6rem, so on
+   a phone the board ran off the right edge and its own buttons ended up under
+   the heading — the Start button could not be tapped at all.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    #welcomeBoard {
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 0.75rem;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .gameHeading {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    .gameTitle {
+        font-size: clamp(1rem, 5vw, 1.5rem);
+        margin: 0.5rem;
+    }
+
+    .chooseDifficultyContainer {
+        margin: 0.5rem 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .chooseBtn {
+        height: 2.75rem;
+        width: 6rem;
+        font-size: 1rem;
+    }
+
+    .gameButtonsContainer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .gameBtn {
+        height: 3rem;
+        width: 9rem;
+        font-size: 1rem;
+    }
+}
